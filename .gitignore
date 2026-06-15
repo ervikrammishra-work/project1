@@ -1,0 +1,39 @@
+# Node
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Build / output
+dist/
+build/
+out/
+coverage/
+public/build/
+
+# Framework caches
+.next/
+.cache/
+.parcel-cache/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.vscode/
+.idea/
+
+# Misc
+*.tgz
