@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import assets from '../assets/assets'
+import { useContext } from 'react'
+import { AuthContext } from '../context/Authcontext.jsx'
 
 
 const LoginPage = () => {
@@ -11,13 +13,29 @@ const LoginPage = () => {
   const [currBio, setCurrBio] = useState('')
   const [showBio, setShowBio] = useState(false)
 
-  const onSubmitHandler = (e) => {
+  const {login} = useContext(AuthContext)
+
+  const onSubmitHandler = async (e) => {
     e.preventDefault()
+
     if (currState === 'Sign Up' && !showBio) {
       setShowBio(true)
       return
     }
-    // Handle actual form submission here
+
+    if (currState === 'Sign Up') {
+      await login('signup', {
+        fullname: currFullname,
+        email: currEmail,
+        password: currPassword,
+        bio: currBio,
+      })
+    } else {
+      await login('login', {
+        email: currEmail,
+        password: currPassword,
+      })
+    }
   }
 
   return (

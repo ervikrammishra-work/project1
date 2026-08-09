@@ -1,16 +1,35 @@
-import React from 'react'
+import React ,{ useContext} from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import assets from '../assets/assets'
+import { AuthContext } from '../context/Authcontext.jsx' 
 
 const ProfilePage = () => {
+
+  const { authUser, updateProfile } = useContext(AuthContext)
   const [selectedImg, setSelectedImg] = useState(null)
   const navigate = useNavigate();
-  const [name , setName] = useState("Martin")
-  const [bio , setBio] = useState("hello there, i am using chat app")
+  const [name , setName] = useState(authUser?.fullname || "")
+  const [bio , setBio] = useState(authUser?.bio || "hello there, i am using chat app")
+
+
   const handleSubmit = async(e) => {
     e.preventDefault();
-    navigate("/");
+
+    if(!selectedImg){
+      await updateProfile({fullname : name , bio});
+      navigate("/");
+      return;
+    }
+
+    const render = new FileReader();
+    render.readAsDataURL(selectedImg);
+    render.onload = async () => {
+      const base64Img = render.result;
+      await updateProfile({fullname : name , bio , profilePic : base64Img});
+      navigate("/");
+    }
+    
   }
   return (
     <div className='min-h-screen bg-cover bg-center bg-no-repeat flex items-center justify-center' >
@@ -27,7 +46,7 @@ const ProfilePage = () => {
           <button type='submit'>save</button>
 
         </form>
-        <img className='aspect-square rounded-lg max-w-44 max-sm:mt-10 mx-10  ' src={assets.logo_icon} alt="" />
+        <img className={`aspect-square rounded-lg max-w-44 max-sm:mt-10 mx-10 ${selectedImg && "rounded-full" }`} src={ authUser?.profilePic || assets.logo_icon } alt="" />
       </div>
     </div>
   )
