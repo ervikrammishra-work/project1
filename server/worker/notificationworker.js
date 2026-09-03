@@ -1,4 +1,10 @@
+import "dotenv/config";
 import { Worker } from "bullmq";
+import Redis from "ioredis";
+
+const redisConnection = new Redis(process.env.REDIS_URL, {
+    maxRetriesPerRequest: null
+});
 
 const worker = new Worker(
     "notification",
@@ -12,10 +18,7 @@ const worker = new Worker(
         );
     },
     {
-        connection: {
-            host: "localhost",
-            port: 6379
-        }
+        connection: redisConnection
     }
 );
 

@@ -6,7 +6,7 @@
   "scripts": {
     "server": "nodemon server.js",
     "start": "node server.js",
-    "worker": "node worker/notificationWorker.js"
+    "worker": "node worker/notificationworker.js"
   },
   "type": "module",
   "keywords": [],
