@@ -1,5 +1,6 @@
 import "dotenv/config";
 
+
 import express from 'express';
 
 import http from 'http';
@@ -11,6 +12,8 @@ import { Server } from "socket.io" ;
 
 const app = express();
 const server = http.createServer(app);
+
+console.log(process.env.REDIS_URL);
 
 //initialise socket.io
 export const io = new Server(server, {

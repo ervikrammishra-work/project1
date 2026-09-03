@@ -36,4 +36,15 @@ Thumbs.db
 .idea/
 
 # Misc
-*.tgz
+*.tgzikrammishra@vikrams-MacBook-Air project1 % git remote set-url origin https://github.com/ervikrammishra-work/project1.git 
+vikrammishra@vikrams-MacBook-Air project1 % git remote -v
+origin  https://github.com/ervikrammishra-work/project1.git (fetch)
+origin  https://github.com/ervikrammishra-work/project1.git (push)
+vikrammishra@vikrams-MacBook-Air project1 % git push origin main
+remote: Permission to ervikrammishra-work/project1.git denied to Vikram160305.
+fatal: unable to access 'https://github.com/ervikrammishra-work/project1.git/': The requested URL returned error: 403
+vikrammishra@vikrams-MacBook-Air project1 % git credential reject
+git push origin main
+warning: invalid credential line: git push origin main
+fatal: unable to read credential from stdin
+vikrammishra@vikrams-MacBook-Air project1 % 
