@@ -1,6 +1,8 @@
 import "dotenv/config";
 import { Worker } from "bullmq";
 import Redis from "ioredis";
+import { processNotificationJob } from "./notificationHandler.js";
+import { installGracefulShutdown } from "./lifecycle.js";
 
 const redisConnection = new Redis(process.env.REDIS_URL, {
     maxRetriesPerRequest: null
@@ -8,26 +10,26 @@ const redisConnection = new Redis(process.env.REDIS_URL, {
 
 const worker = new Worker(
     "notification",
-    async (job) => {
-        console.log("Processing job:", job.name);
-        console.log("Job data:", job.data);
-
-        // For now, just simulate notification processing
-        console.log(
-            `Sending notification to user ${job.data.receiverId}`
-        );
-    },
+    (job) => processNotificationJob(job),
     {
         connection: redisConnection
     }
 );
 
 worker.on("completed", (job) => {
-    console.log(`Job ${job.id} completed`);
+    console.info("Notification job completed", { jobId: job.id });
 });
 
 worker.on("failed", (job, err) => {
-    console.log(`Job ${job?.id} failed:`, err.message);
+    console.error("Notification job failed", {
+        jobId: job?.id,
+        errorName: err?.name,
+    });
+});
+
+worker.on("error", (error) => {
+    console.error("Notification worker error", { errorName: error?.name });
 });
 
 console.log("Notification worker started");
+installGracefulShutdown({ worker, redisConnection });

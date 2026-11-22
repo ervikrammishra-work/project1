@@ -18,13 +18,13 @@ const ChatContainer = () => {
   const handleSendMessage = async (e) => {
     e.preventDefault();
     if(input.trim() === '') return null ;
-    await sendMessage({text: input.trim()});
-    setInput('');
+    if (await sendMessage({text: input.trim()})) setInput('');
   }
     //handle sending an image
 
     const handleSendImage = async (e) => {
       const file = e.target.files[0];
+      const fileInput = e.target;
       if (!file || !file.type.startsWith('image/')){
         toast.error('Please select a valid image file');
         return ;
@@ -33,8 +33,8 @@ const ChatContainer = () => {
      const reader = new FileReader();
      reader.onloadend = async () => {
       const base64Image = reader.result;
+      fileInput.value = null;
       await sendMessage({image: base64Image});
-      e.target.value = null; // Reset the input value to allow re-uploading the same image if needed
      }
       reader.readAsDataURL(file);
     }

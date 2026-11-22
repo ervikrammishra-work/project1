@@ -22,6 +22,10 @@ const userSchema = new mongoose.Schema({
     bio: {
         type: String,
         maxlength: 200
+    },
+    lastSeen: {
+        type: Date,
+        default: null
     }
 
 },{timestamps: true});

@@ -3,16 +3,21 @@
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "server": "nodemon server.js",
-    "start": "node server.js",
-    "worker": "node worker/notificationworker.js"
+    "server": "nodemon bootstrap.js",
+    "start": "node bootstrap.js",
+    "worker": "node worker/notificationworker.js",
+    "test": "node --experimental-test-module-mocks --test"
   },
   "type": "module",
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
     "bcryptjs": "^3.0.3",
     "bullmq": "^6.2.2",
     "cloudinary": "^2.9.0",
@@ -23,7 +28,11 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.5.0",
     "nodemon": "^3.1.14",
+    "openai": "^7.43.0",
     "redis": "^6.2.1",
     "socket.io": "^4.8.3"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
   }
 }
